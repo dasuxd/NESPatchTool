@@ -1,0 +1,6 @@
+/* ========== Main Layout (3-column) ========== */
+.main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}

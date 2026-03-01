@@ -1,0 +1,92 @@
+/* ========== Labels (with groups) ========== */
+.label-list { list-style: none; }
+
+/* Label group */
+.label-group {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+.label-group-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #f5f6f8;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+}
+.label-group-header:hover { background: #eaecf0; }
+.label-group-header .arrow {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+.label-group-header .arrow.collapsed { transform: rotate(-90deg); }
+.label-group-header .group-name {
+    flex: 1;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.label-group-header .group-name-input {
+    flex: 1;
+    padding: 1px 4px;
+    border: 1px solid #4361ee;
+    border-radius: 2px;
+    font-size: 12px;
+    outline: none;
+}
+.label-group-body {
+    padding: 4px 6px;
+}
+.label-group-body.collapsed { display: none; }
+
+.label-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.label-item:hover { background: #f0f0f0; }
+.label-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.label-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.label-addr {
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    color: #888;
+    white-space: nowrap;
+}
+.label-name-input {
+    flex: 1;
+    padding: 2px 4px;
+    border: 1px solid #4361ee;
+    border-radius: 2px;
+    font-size: 12px;
+    outline: none;
+}
+.label-note {
+    font-size: 11px;
+    color: #888;
+    padding: 2px 6px 4px 22px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-all;
+}

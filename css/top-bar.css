@@ -1,0 +1,30 @@
+/* ========== Top Bar ========== */
+.top-bar {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.top-bar h1 { font-size: 18px; font-weight: 600; margin-right: 20px; }
+.top-bar .rom-info { font-size: 13px; color: #aaa; }
+.top-bar .rom-selector-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rom-selector {
+    padding: 4px 8px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #2a2a4a;
+    color: #ddd;
+    font-size: 13px;
+    max-width: 220px;
+    cursor: pointer;
+}
+.rom-selector:focus { outline: none; border-color: #4361ee; }

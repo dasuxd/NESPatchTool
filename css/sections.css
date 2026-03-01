@@ -1,0 +1,23 @@
+/* ========== Sections (collapsible) ========== */
+.panel-section {
+    border-bottom: 1px solid #eee;
+}
+.section-header {
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+}
+.section-header:hover { background: #eef0f2; }
+.section-header .arrow {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+.section-header .arrow.collapsed { transform: rotate(-90deg); }
+.section-body { padding: 12px 14px; }
+.section-body.collapsed { display: none; }

@@ -1,0 +1,32 @@
+/* ========== Header Editor ========== */
+.header-grid {
+    display: grid;
+    grid-template-columns: 80px 70px 20px 70px 1fr;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+}
+.header-grid label { font-weight: 500; }
+.header-grid .arrow-sep { text-align: center; color: #999; }
+.header-grid input {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    text-align: center;
+}
+.header-grid input:read-only {
+    background: #f5f5f5;
+    color: #888;
+}
+.header-grid .hint { font-size: 11px; color: #888; }
+.mapper-info {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #e8f4fd;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #1976d2;
+}

@@ -1,0 +1,9 @@
+/* ========== Right Panel (Code Patches) ========== */
+.right-panel {
+    width: 380px;
+    min-width: 280px;
+    background: #fff;
+    border-left: 1px solid #ddd;
+    overflow-y: auto;
+    flex-shrink: 0;
+}

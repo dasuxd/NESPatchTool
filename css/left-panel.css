@@ -1,0 +1,9 @@
+/* ========== Left Panel ========== */
+.left-panel {
+    width: 320px;
+    min-width: 240px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    flex-shrink: 0;
+}

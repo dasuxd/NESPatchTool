@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NESPatchTool</title>
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/top-bar.css">
+    <link rel="stylesheet" href="css/left-panel.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/header-editor.css">
+    <link rel="stylesheet" href="css/labels.css">
+    <link rel="stylesheet" href="css/label-edit-panel.css">
+    <link rel="stylesheet" href="css/center-panel.css">
+    <link rel="stylesheet" href="css/bank-viewer.css">
+    <link rel="stylesheet" href="css/right-panel.css">
+    <link rel="stylesheet" href="css/patches.css">
+    <link rel="stylesheet" href="css/label-popup.css">
+    <link rel="stylesheet" href="css/confirm-dialog.css">
+    <link rel="stylesheet" href="css/tooltip.css">
+    <link rel="stylesheet" href="css/drop-overlay.css">
+    <link rel="stylesheet" href="css/empty-state.css">
+    <link rel="stylesheet" href="css/scrollbar.css">
+    <link rel="stylesheet" href="css/resize-handle.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <h1>NES ROM Changer</h1>
+    <button class="btn btn-primary" id="btnUpload">📂 载入ROM</button>
+    <input type="file" id="fileInput" accept=".nes" style="display:none">
+    <button class="btn btn-success" id="btnDownload" disabled>💾 生成ROM</button>
+    <button class="btn btn-warning btn-sm" id="btnExport">📤 导出缓存</button>
+    <button class="btn btn-warning btn-sm" id="btnImport">📥 导入缓存</button>
+    <input type="file" id="importInput" accept=".json" style="display:none">
+    <span class="rom-info" id="romInfo"></span>
+    <div class="rom-selector-wrap">
+        <select class="rom-selector" id="romSelector"><option value="">-- 无缓存ROM --</option></select>
+        <button class="btn btn-danger btn-sm" id="btnDeleteRom" disabled>🗑️ 删除</button>
+    </div>
+</div>
+
+<!-- Main 3-column Layout -->
+<div class="main-container">
+
+    <!-- Left Panel: Header Editor + Labels -->
+    <div class="left-panel" id="leftPanel">
+
+        <!-- Header Editor Section -->
+        <div class="panel-section">
+            <div class="section-header" data-section="header">
+                <span class="arrow">▼</span> NES Header 编辑
+            </div>
+            <div class="section-body" id="headerSection"></div>
+        </div>
+
+        <!-- Label Groups Section -->
+        <div class="panel-section">
+            <div class="section-header" data-section="labels">
+                <span class="arrow">▼</span> 标签管理
+                <button class="btn btn-sm btn-primary" id="btnAddLabelGroup" style="margin-left:auto">+ 分组</button>
+            </div>
+            <div class="section-body" id="labelsSection">
+                <div id="labelGroupList"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="resize-handle" id="resizeLeft"></div>
+
+    <!-- Center Panel: Hex Viewer -->
+    <div class="center-panel" id="centerPanel">
+        <div class="hex-toolbar">
+            <label>跳转: </label>
+            <input type="text" id="gotoInput" placeholder="地址 (hex)">
+            <button class="btn btn-sm btn-primary" id="btnGoto">Go</button>
+            <span class="info" id="hexInfo"></span>
+        </div>
+        <div class="hex-col-header" id="hexColHeader"></div>
+        <div class="hex-viewer-container" id="hexViewerContainer">
+            <div class="hex-scroll" id="hexScroll">
+                <div class="hex-content" id="hexContent">
+                    <div class="hex-viewport" id="hexViewport"></div>
+                </div>
+            </div>
+            <div class="empty-state" id="emptyState">
+                <span class="icon">📁</span>
+                <span>拖拽 .NES 文件到此处 或 点击「载入ROM」</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="resize-handle" id="resizeBankLeft"></div>
+
+    <!-- Bank Viewer Panel -->
+    <div class="bank-panel" id="bankPanel">
+        <div class="panel-section">
+            <div class="section-header" data-section="bankViewer">
+                <span class="arrow">▼</span> Bank 查看器
+            </div>
+            <div class="section-body" id="bankViewerSection"></div>
+        </div>
+    </div>
+
+    <div class="resize-handle" id="resizeRight"></div>
+
+    <!-- Right Panel: Code Patches -->
+    <div class="right-panel" id="rightPanel">
+        <div class="panel-section">
+            <div class="section-header" data-section="patches">
+                <span class="arrow">▼</span> 代码补丁
+            </div>
+            <div class="section-body" id="patchesSection">
+                <div id="patchGroupList"></div>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                    <button class="btn btn-primary btn-sm" id="btnAddPatchGroup">+ 补丁组</button>
+                    <button class="btn btn-warning btn-sm" id="btnImportIps">载入IPS</button>
+                </div>
+                <input type="file" id="ipsInput" accept=".ips" style="display:none">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Label Creation Popup -->
+<div class="label-popup" id="labelPopup">
+    <h4>创建标签</h4>
+    <label style="font-size:12px;color:#666">名称</label>
+    <input type="text" id="labelNameInput" placeholder="标签名称">
+    <label style="font-size:12px;color:#666">颜色</label>
+    <div class="color-picker-row" id="colorPickerRow">
+        <div class="color-btn c-blue active" data-color="blue"></div>
+        <div class="color-btn c-green" data-color="green"></div>
+        <div class="color-btn c-purple" data-color="purple"></div>
+    </div>
+    <label style="font-size:12px;color:#666">分组</label>
+    <select id="labelGroupSelect"></select>
+    <label style="font-size:12px;color:#666">备注</label>
+    <textarea id="labelNoteInput" placeholder="可选备注..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn btn-primary btn-sm" id="btnConfirmLabel">确定</button>
+        <button class="btn btn-sm" id="btnCancelLabel" style="background:#eee">取消</button>
+    </div>
+</div>
+
+<!-- Label Edit Panel -->
+<div class="label-edit-panel" id="labelEditPanel">
+    <h4>编辑标签</h4>
+    <label>名称</label>
+    <input type="text" id="editLabelName">
+    <label>颜色</label>
+    <div class="color-picker-row" id="editColorPickerRow">
+        <div class="color-btn c-blue" data-color="blue"></div>
+        <div class="color-btn c-green" data-color="green"></div>
+        <div class="color-btn c-purple" data-color="purple"></div>
+    </div>
+    <label>地址范围</label>
+    <div class="addr-row">
+        <input type="text" id="editLabelStart" placeholder="起始">
+        <span>~</span>
+        <input type="text" id="editLabelEnd" placeholder="结束">
+    </div>
+    <label>分组</label>
+    <select id="editLabelGroup" style="width:100%;padding:4px 6px;border:1px solid #ccc;border-radius:3px;font-size:13px;margin-bottom:2px"></select>
+    <label>备注</label>
+    <textarea id="editLabelNote" placeholder="可选备注..."></textarea>
+    <div class="actions">
+        <button class="btn btn-primary btn-sm" id="btnSaveLabel">保存</button>
+        <button class="btn btn-danger btn-sm" id="btnDeleteLabel">删除</button>
+        <button class="btn btn-sm" id="btnCancelEditLabel" style="background:#eee">取消</button>
+    </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+        <div class="msg" id="confirmMsg"></div>
+        <div class="actions">
+            <button class="btn btn-danger" id="btnConfirmOk">确认</button>
+            <button class="btn" id="btnConfirmCancel" style="background:#eee">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- Tooltip -->
+<div class="hex-tooltip" id="hexTooltip"></div>
+
+<!-- Drop Overlay -->
+<div class="drop-overlay" id="dropOverlay">拖拽 .NES 文件至此</div>
+
+<!-- JS Modules - 按依赖顺序加载 -->
+<script src="js/state.js"></script>
+<script src="js/db.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/code-parser.js"></script>
+<script src="js/ips-parser.js"></script>
+<script src="js/nes-parser.js"></script>
+<script src="js/ui-confirm.js"></script>
+<script src="js/ui-hex-viewer.js"></script>
+<script src="js/ui-bank-viewer.js"></script>
+<script src="js/ui-header.js"></script>
+<script src="js/ui-patches.js"></script>
+<script src="js/ui-label-edit.js"></script>
+<script src="js/ui-labels.js"></script>
+<script src="js/ui-label-popup.js"></script>
+<script src="js/file-operations.js"></script>
+<script src="js/import-export.js"></script>
+<script src="js/events.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

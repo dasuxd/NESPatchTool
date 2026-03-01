@@ -1,0 +1,9 @@
+/* ========== Resize Handles ========== */
+.resize-handle {
+    width: 4px;
+    cursor: col-resize;
+    background: transparent;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.resize-handle:hover, .resize-handle.active { background: #4361ee; }

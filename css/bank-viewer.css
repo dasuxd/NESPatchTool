@@ -1,0 +1,96 @@
+/* ========== Bank Viewer Panel ========== */
+.bank-panel {
+    width: 300px;
+    min-width: 200px;
+    background: #fff;
+    border-left: 1px solid #ddd;
+    overflow-y: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== Bank Controls ========== */
+.bank-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.bank-controls label {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.bank-offset-input {
+    width: 60px;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    text-align: center;
+}
+
+.bank-controls select {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* ========== Bank Canvas ========== */
+.bank-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    background: #000;
+    cursor: crosshair;
+    line-height: 0;
+}
+
+.bank-canvas-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.bank-cell-highlight {
+    display: none;
+    position: absolute;
+    border: 2px solid #FFD700;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ========== Bank Info Bar ========== */
+.bank-info {
+    padding: 4px 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    color: #555;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+    min-height: 22px;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========== Bank Empty State ========== */
+.bank-empty {
+    color: #aaa;
+    font-size: 13px;
+    padding: 12px 0;
+    text-align: center;
+}

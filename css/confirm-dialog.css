@@ -1,0 +1,30 @@
+/* ========== Confirm Dialog ========== */
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+}
+.confirm-overlay.show { display: flex; }
+.confirm-dialog {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+}
+.confirm-dialog .msg {
+    font-size: 14px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+.confirm-dialog .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}

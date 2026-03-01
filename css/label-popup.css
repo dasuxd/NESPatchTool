@@ -1,0 +1,54 @@
+/* ========== Label Creation Popup ========== */
+.label-popup {
+    display: none;
+    position: fixed;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 1000;
+    min-width: 260px;
+}
+.label-popup.show { display: block; }
+.label-popup h4 { font-size: 13px; margin-bottom: 8px; }
+.label-popup input[type="text"],
+.label-popup textarea {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.label-popup textarea {
+    min-height: 40px;
+    resize: vertical;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.label-popup select {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.color-picker-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.color-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+.color-btn.active { border-color: #333; }
+.color-btn.c-blue { background: #1565c0; }
+.color-btn.c-green { background: #2e7d32; }
+.color-btn.c-purple { background: #7b1fa2; }
